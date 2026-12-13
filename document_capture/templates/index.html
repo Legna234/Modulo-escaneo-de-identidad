@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captura documental KYC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="container">
+
+        <h1>Captura y Validación Documental</h1>
+        <p>Cédula de identidad venezolana</p>
+
+<div class="status-panel" id="statusPanel">
+    Esperando captura del documento...
+</div>
+
+<section class="results" id="results" hidden>
+
+    <h2>Resultados del procesamiento</h2>
+
+    <div class="result-grid">
+
+        <article class="result-card">
+            <h3>1. Imagen original</h3>
+            <img id="originalImage" alt="Documento original">
+        </article>
+
+        <article class="result-card">
+            <h3>2. Documento detectado</h3>
+            <img id="contourImage" alt="Documento con contorno detectado">
+        </article>
+
+        <article class="result-card">
+            <h3>3. Documento rectificado</h3>
+            <img id="correctedImage" alt="Documento rectificado">
+        </article>
+
+    </div>
+
+</section>
+
+        <button id="openModal" class="main-button">
+            CAPTURAR DOCUMENTO
+        </button>
+
+    </main>
+
+    <!-- VENTANA DE SELECCIÓN -->
+
+    <div class="modal" id="captureModal">
+
+        <div class="modal-content">
+
+            <button class="close-button" id="closeModal">×</button>
+
+            <h2>Seleccionar método de captura</h2>
+
+            <p>¿Cómo deseas proporcionar tu documento?</p>
+
+            <div class="options">
+
+                <button id="cameraOption" class="option-button">
+                    <span>📷</span>
+                    Cámara
+                </button>
+
+                <button id="fileOption" class="option-button">
+                    <span>📁</span>
+                    Archivo
+                </button>
+
+            </div>
+
+            <button id="cancelModal" class="cancel-button">
+                Cancelar
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- CÁMARA -->
+
+    <div class="modal" id="cameraModal">
+
+        <div class="modal-content">
+
+            <button class="close-button" id="closeCamera">×</button>
+
+            <h2>Capturar documento</h2>
+
+            <video id="video" autoplay playsinline></video>
+
+            <canvas id="canvas" hidden></canvas>
+
+            <button id="takePhoto" class="main-button">
+                TOMAR FOTOGRAFÍA
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ARCHIVO -->
+
+    <input
+        type="file"
+        id="fileInput"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+    >
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
